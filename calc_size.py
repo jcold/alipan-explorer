@@ -49,7 +49,7 @@ def parse_file(input_file):
                 if not line:
                     continue
                 
-                # 解析格式：路径\t文件ID\t文件大小
+                # 解析格式：路径\t文件ID\t文件大小\tcontent_hash_name\tcontent_hash
                 parts = line.split('\t')
                 if len(parts) < 3:
                     print(f"警告: 第 {line_num} 行格式不正确，跳过: {line[:50]}...", file=sys.stderr)

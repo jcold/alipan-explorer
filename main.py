@@ -42,14 +42,23 @@ if __name__ == '__main__':
         def handle(path: str, f: BaseFile):
             # 只保存文件，不保存文件夹
             if f.type == 'file':
-                # 第一个字段：start_path + path + name，第二个字段：id，第三个字段：size
                 if path:
                     full_path = os.path.join(start_path, path, f.name)
                 else:
                     full_path = os.path.join(start_path, f.name)
                 file_size = f.size if f.size is not None else 0
+                file_id = f.file_id if f.file_id is not None else ''
+                content_hash_name = f.content_hash_name if f.content_hash_name is not None else ''
+                content_hash = f.content_hash if f.content_hash is not None else ''
                 with open(filename, 'a', encoding='utf-8') as file:
-                    file.write(f"{full_path}\t{f.file_id}\t{file_size}\n")
+                    field_values = [
+                        full_path,           # field1: full_path
+                        file_id,             # field2: file_id
+                        str(file_size),      # field3: file_size
+                        content_hash_name,   # field4: content_hash_name (optional)
+                        content_hash,        # field5: content_hash (optional)
+                    ]
+                    file.write('\t'.join(field_values) + '\n')
         
         # 遍历该路径下的所有文件
         ali.walk_files(handle, parent_file_id=folder.file_id)

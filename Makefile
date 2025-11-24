@@ -46,3 +46,12 @@ run:
 	fi
 	@echo "正在运行 main.py..."
 	@$(VENV_DIR)/bin/python main.py
+
+
+size-07:
+	@if [ ! -d "$(VENV_DIR)" ]; then \
+		echo "错误: 虚拟环境不存在，请先运行 'make venv'"; \
+		exit 1; \
+	fi
+	@echo "正在运行 calc_size.py..."
+	@$(VENV_DIR)/bin/python calc_size.py output/dir_07饮食_20251124-2137.txt

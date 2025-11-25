@@ -37,5 +37,11 @@ export-requirements: must-venv
 run: must-venv
 	@$(VENV_DIR)/bin/python main.py
 
-size-07: must-venv
-	@$(VENV_DIR)/bin/python calc_size.py output/dir_03运动养生_20251125-1430.txt
+count-size: must-venv
+	@if [ -z "$(FILE)" ]; then \
+		echo "错误: 请指定文件路径"; \
+		echo "用法: make count-size FILE=<文件路径>"; \
+		echo "示例: make count-size FILE=output/dir_20251125-1430.txt"; \
+		exit 1; \
+	fi
+	@$(VENV_DIR)/bin/python calc_size.py $(FILE)

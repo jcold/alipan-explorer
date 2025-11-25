@@ -26,8 +26,6 @@ must-venv:
 		echo "错误: 虚拟环境不存在，请先运行 'make venv'"; \
 		exit 1; \
 	fi
-	@echo "正在进入虚拟环境..."
-	@echo "提示: 输入 'exit' 退出虚拟环境"	
 
 # 进入虚拟环境（启动一个新的已激活虚拟环境的 shell）
 shell: must-venv
@@ -40,4 +38,4 @@ run: must-venv
 	@$(VENV_DIR)/bin/python main.py
 
 size-07: must-venv
-	@$(VENV_DIR)/bin/python calc_size.py output/dir_07饮食_20251124-2159.txt
+	@$(VENV_DIR)/bin/python calc_size.py output/dir_03运动养生_20251125-1430.txt

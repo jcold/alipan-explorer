@@ -1,6 +1,7 @@
 """计算输入文件所有文件的总大小，分别统计出视频与非视频的总大小"""
 import sys
 import os
+import json
 from pathlib import Path
 
 
@@ -49,16 +50,18 @@ def parse_file(input_file):
                 if not line:
                     continue
                 
-                # 解析格式：路径\t文件ID\t文件大小\tcontent_hash_name\tcontent_hash
-                parts = line.split('\t')
-                if len(parts) < 3:
-                    print(f"警告: 第 {line_num} 行格式不正确，跳过: {line[:50]}...", file=sys.stderr)
+                # 解析 JSON Lines 格式
+                try:
+                    item = json.loads(line)
+                except json.JSONDecodeError as e:
+                    print(f"警告: 第 {line_num} 行 JSON 格式不正确，跳过: {line[:50]}...", file=sys.stderr)
                     continue
                 
-                file_path = parts[0]
+                # 从 JSON 对象中提取字段
+                file_path = item.get('full_path', '')
                 try:
-                    file_size = int(parts[2])
-                except ValueError:
+                    file_size = int(item.get('file_size', 0))
+                except (ValueError, TypeError):
                     print(f"警告: 第 {line_num} 行文件大小格式不正确，跳过: {line[:50]}...", file=sys.stderr)
                     continue
                 
